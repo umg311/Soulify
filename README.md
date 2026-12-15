@@ -14,7 +14,7 @@ Soulify is an AI-powered mental wellness platform that provides empathetic conve
 
 ### Prerequisites
 
-- Python 3.8+
+- Python 3.11 (see `runtime.txt`)
 - Flask
 - OpenAI API key
 
@@ -22,8 +22,8 @@ Soulify is an AI-powered mental wellness platform that provides empathetic conve
 
 1. Clone the repository:
    ```
-   git clone https://github.com/yourusername/soulify.git
-   cd soulify
+   git clone https://github.com/umg311/Soulify.git
+   cd Soulify
    ```
 
 2. Install dependencies:
@@ -37,9 +37,9 @@ Soulify is an AI-powered mental wellness platform that provides empathetic conve
    FLASK_SECRET_KEY=your_random_secret_key
    ```
 
-4. Initialize the database:
+4. Initialize the database (optional — it is also created automatically on first run via `db.create_all()` in `EmpathAI.py`):
    ```
-   flask shell
+   flask --app EmpathAI shell
    ```
    Then in the Flask shell:
    ```python
@@ -56,9 +56,8 @@ Soulify is an AI-powered mental wellness platform that provides empathetic conve
 ## Project Structure
 
 - `EmpathAI.py`: Main application file with Flask routes and API definitions
-- `static/`: CSS, JavaScript, and other static assets
-- `templates/`: HTML templates for the web interface
-- `instance/`: Contains the SQLite database (created at runtime)
+- `templates/`: HTML templates for the web interface (styling is inline in each template)
+- `instance/`: Contains the SQLite database (created at runtime, gitignored)
 
 ## Environment Variables
 
@@ -67,6 +66,7 @@ Soulify is an AI-powered mental wellness platform that provides empathetic conve
 | `OPENAI_API_KEY` | Your OpenAI API key |
 | `FLASK_SECRET_KEY` | Secret key for Flask sessions |
 | `PRODUCTION` | Set to 'true' for production mode |
+| `FLASK_DEBUG` | Set to 'true' to enable Flask debug mode in development (default: off) |
 | `PORT` | Port to run the application on (default: 5000) |
 | `SERVER_NAME` | Server hostname (production mode) |
 

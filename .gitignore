@@ -26,6 +26,9 @@ instance/
 
 # Environment variables
 .env
+.env.*
+!.env.example
+.flaskenv
 .venv
 env/
 venv/
@@ -40,12 +43,20 @@ ENV/
 logs/
 *.log
 
+# Testing
+.pytest_cache/
+.coverage
+htmlcov/
+
 # IDE and Editor folders
 .idea/
 .vscode/
 *.swp
 *.swo
 *~
+*.bak
+*.orig
+*.rej
 
 # OS specific files
 .DS_Store

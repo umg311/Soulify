@@ -53,7 +53,11 @@ client = OpenAI(
     api_key=os.getenv("OPENAI_API_KEY")
 )
 
-app.secret_key = os.getenv("FLASK_SECRET_KEY", os.urandom(24))
+_secret_key = os.getenv("FLASK_SECRET_KEY")
+if not _secret_key:
+    print("WARNING: FLASK_SECRET_KEY is not set; sessions will not survive restarts or multiple workers. Set it in .env (see .env.example).")
+    _secret_key = os.urandom(24)
+app.secret_key = _secret_key
 
 @app.route('/signup', methods=['GET', 'POST'])
 def signup():
@@ -338,7 +342,7 @@ def chat():
     except Exception as e:
         db.session.rollback()
         print(f"Error: {str(e)}")
-        return jsonify({'error': 'Failed to get response from AI', 'details': str(e)}), 500
+        return jsonify({'error': 'Failed to get response from AI'}), 500
 
 @app.route('/reset', methods=['POST'])
 def reset_conversation():
@@ -460,5 +464,5 @@ if __name__ == '__main__':
             debug=False  # Disable debug mode in production
         )
     else:
-        # Development settings
-        app.run(debug=True)
+        # Development settings (debug mode is opt-in via FLASK_DEBUG=true)
+        app.run(debug=os.environ.get('FLASK_DEBUG', 'false').lower() == 'true')
